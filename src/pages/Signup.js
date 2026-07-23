@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import '../styles/App.css';
+import './Signup.css';
 function Signup() {
   return (
     <div className="container">
