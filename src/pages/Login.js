@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import './Login.css';
+import FormInput from "../components/FormInput";
+import '../styles/Login.css';
 function Login() {
   return (
     <div className="container">
@@ -7,17 +8,21 @@ function Login() {
         <h2>Login</h2>
 
         <form>
-          <label>Email</label>
-          <input
-            type="email"
-            placeholder="Enter your email"
-          />
+        <label>Email</label>
+        <FormInput
+  type="email"
+  name="email"
+  placeholder="Enter your email"
+  required={true}
+/>
 
           <label>Password</label>
-          <input
-            type="password"
-            placeholder="Enter your password"
-          />
+          <FormInput
+  type="password"
+  name="password"
+  placeholder="Enter your password"
+  required={true}
+/>
 
           <button type="submit">Login</button>
 

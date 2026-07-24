@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import './Signup.css';
+import FormInput from "../components/FormInput";
+import '../styles/Signup.css';
 function Signup() {
   return (
     <div className="container">
@@ -8,22 +9,28 @@ function Signup() {
 
         <form>
           <label>Full Name</label>
-          <input
-            type="text"
-            placeholder="Enter your full name"
-          />
+          <FormInput
+  type="text"
+  name="fullName"
+  placeholder="Enter your full name"
+  required={true}
+/>
 
           <label>Email</label>
-          <input
-            type="email"
-            placeholder="Enter your email"
-          />
+          <FormInput
+    type="email"
+    name="email"
+    placeholder="Enter your email"
+    required={true}
+/>
 
           <label>Password</label>
-          <input
-            type="password"
-            placeholder="Create password"
-          />
+          <FormInput
+  type="password"
+  name="password"
+  placeholder="Create password"
+  required={true}
+/>
 
           <button type="submit">Sign Up</button>
 
