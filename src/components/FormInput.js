@@ -1,12 +1,19 @@
-function FormInput(props) {
+function FormInput({
+    type,
+    name,
+    placeholder,
+    value,
+    onChange,
+    required
+  }) {
     return (
       <input
-        type={props.type}
-        name={props.name}
-        placeholder={props.placeholder}
-        value={props.value}
-        onChange={props.onChange}
-        required={props.required}
+        type={type}
+        name={name}
+        placeholder={placeholder}
+        value={value}
+        onChange={onChange}
+        required={required}
       />
     );
   }
