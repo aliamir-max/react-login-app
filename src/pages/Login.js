@@ -1,37 +1,63 @@
 import { Link } from "react-router-dom";
 import FormInput from "../components/FormInput";
 import '../styles/Login.css';
+import { Button, Typography, Paper, Box } from "@mui/material";
 function Login() {
   return (
-    <div className="container">
-      <div className="login-box">
-        <h2>Login</h2>
+    <Box
+    sx={{
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      minHeight: "100vh",
+      width: "100vw",
+      background: "linear-gradient(135deg, #4facfe, #00f2fe)",
+    }}
+  >
+<Paper
+  elevation={6}
+  className="login-box"
+  sx={{
+    width: 380,
+    p: 4,
+    borderRadius: 3,
+  }}
+>
+      <Typography variant="h4" align="center" gutterBottom>
+  Login
+</Typography>
 
         <form>
-        <label>Email</label>
         <FormInput
   type="email"
   name="email"
-  placeholder="Enter your email"
+  label="Email"
   required={true}
 />
 
-          <label>Password</label>
+         
           <FormInput
   type="password"
   name="password"
-  placeholder="Enter your password"
+  label="Password"
   required={true}
 />
 
-          <button type="submit">Login</button>
+<Button
+  type="submit"
+  variant="contained"
+  fullWidth
+  sx={{ mt: 2 }}
+>
+  Login
+</Button>
 
           <p>
             Don't have an account? <Link to="/signup">Sign Up</Link>
           </p>
         </form>
-      </div>
-    </div>
+      </Paper>
+    </Box>
   );
 }
 

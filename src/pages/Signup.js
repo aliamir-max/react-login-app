@@ -1,45 +1,70 @@
 import { Link } from "react-router-dom";
 import FormInput from "../components/FormInput";
-import '../styles/Signup.css';
+import "../styles/Signup.css";
+import { Button, Typography, Paper, Box } from "@mui/material";
+
 function Signup() {
   return (
-    <div className="container">
-      <div className="login-box">
-        <h2>Sign Up</h2>
+    <Box
+      sx={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        minHeight: "100vh",
+        width: "100%",
+        background: "linear-gradient(135deg, #4facfe, #00f2fe)",
+      }}
+    >
+      <Paper
+        elevation={6}
+        className="login-box"
+        sx={{
+          width: 380,
+          p: 4,
+          borderRadius: 3,
+        }}
+      >
+        <Typography variant="h4" align="center" gutterBottom>
+          Sign Up
+        </Typography>
 
         <form>
-          <label>Full Name</label>
           <FormInput
-  type="text"
-  name="fullName"
-  placeholder="Enter your full name"
-  required={true}
-/>
+            type="text"
+            name="fullName"
+            label="Full Name"
+            required
+          />
 
-          <label>Email</label>
           <FormInput
-    type="email"
-    name="email"
-    placeholder="Enter your email"
-    required={true}
-/>
+            type="email"
+            name="email"
+            label="Email"
+            required
+          />
 
-          <label>Password</label>
           <FormInput
-  type="password"
-  name="password"
-  placeholder="Create password"
-  required={true}
-/>
+            type="password"
+            name="password"
+            label="Password"
+            required
+          />
 
-          <button type="submit">Sign Up</button>
+          <Button
+            type="submit"
+            variant="contained"
+            fullWidth
+            sx={{ mt: 2 }}
+          >
+            Sign Up
+          </Button>
 
           <p>
             Already have an account? <Link to="/">Login</Link>
           </p>
         </form>
-      </div>
-    </div>
+      </Paper>
+    </Box>
   );
 }
 
