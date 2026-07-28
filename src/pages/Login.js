@@ -1,8 +1,17 @@
 import { Link } from "react-router-dom";
+import { useForm } from "react-hook-form";
 import FormInput from "../components/FormInput";
 import '../styles/Login.css';
 import { Button, Typography, Paper, Box } from "@mui/material";
 function Login() {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
+  const onSubmit = (data) => {              
+    console.log(data);
+  };
   return (
     <Box
     sx={{
@@ -27,13 +36,19 @@ function Login() {
   Login
 </Typography>
 
-        <form>
+<form onSubmit={handleSubmit(onSubmit)}>
         <FormInput
   type="email"
   name="email"
   label="Email"
   required={true}
+  register={register}
 />
+{errors.email && (
+  <Typography color="error" variant="body2">
+    {errors.email.message}
+  </Typography>
+)}
 
          
           <FormInput
@@ -41,7 +56,13 @@ function Login() {
   name="password"
   label="Password"
   required={true}
+  register={register}
 />
+{errors.password && (
+  <Typography color="error" variant="body2">
+    {errors.password.message}
+  </Typography>
+)}
 
 <Button
   type="submit"

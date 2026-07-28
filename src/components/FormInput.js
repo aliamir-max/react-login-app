@@ -4,22 +4,20 @@ function FormInput({
   type,
   name,
   label,
-  value,
-  onChange,
+ register,
   required,
 }) {
   return (
     <TextField
-      type={type}
-      name={name}
-      label={label}
-      value={value}
-      onChange={onChange}
-      required={required}
-      variant="outlined"
-      fullWidth
-      margin="normal"
-    />
+    {...register(name, {
+      required: `${label} is required`,
+    })}
+    type={type}
+    label={label}
+    variant="outlined"
+    fullWidth
+    margin="normal"
+  />
   );
 }
 
