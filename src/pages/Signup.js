@@ -8,8 +8,10 @@ function Signup() {
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors },
   } = useForm();
+  const password = watch("password");
 
   const onSubmit = (data) => {
     console.log(data);
@@ -46,13 +48,11 @@ function Signup() {
             label="Full Name"
             required
             register={register}
+            error={errors.fullName}
+
           />
 
-          {errors.fullName && (
-            <Typography color="error" variant="body2">
-              {errors.fullName.message}
-            </Typography>
-          )}
+          
 
           <FormInput
             type="email"
@@ -60,27 +60,35 @@ function Signup() {
             label="Email"
             required
             register={register}
+            error={errors.email}
+
           />
 
-          {errors.email && (
-            <Typography color="error" variant="body2">
-              {errors.email.message}
-            </Typography>
-          )}
-
+          
           <FormInput
             type="password"
             name="password"
             label="Password"
             required
             register={register}
+            error={errors.password}
+
           />
 
-          {errors.password && (
-            <Typography color="error" variant="body2">
-              {errors.password.message}
-            </Typography>
-          )}
+         
+  <FormInput
+  type="password"
+  name="confirmPassword"
+  label="Confirm Password"
+  required
+  register={register}
+  error={errors.confirmPassword}
+
+  validation={{
+    validate: (value) =>
+      value === password || "Passwords do not match",
+  }}
+/>
 
           <Button
             type="submit"
@@ -91,9 +99,9 @@ function Signup() {
             Sign Up
           </Button>
 
-          <p>
-            Already have an account? <Link to="/">Login</Link>
-          </p>
+          <p className="form-link">
+  Already have an account? <Link to="/">Login</Link>
+</p>
         </form>
       </Paper>
     </Box>

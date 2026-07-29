@@ -43,12 +43,10 @@ function Login() {
   label="Email"
   required={true}
   register={register}
+  error={errors.email}
+
 />
-{errors.email && (
-  <Typography color="error" variant="body2">
-    {errors.email.message}
-  </Typography>
-)}
+
 
          
           <FormInput
@@ -57,12 +55,10 @@ function Login() {
   label="Password"
   required={true}
   register={register}
+  error={errors.password}
+
 />
-{errors.password && (
-  <Typography color="error" variant="body2">
-    {errors.password.message}
-  </Typography>
-)}
+
 
 <Button
   type="submit"
@@ -73,9 +69,9 @@ function Login() {
   Login
 </Button>
 
-          <p>
-            Don't have an account? <Link to="/signup">Sign Up</Link>
-          </p>
+          <p className="form-link">
+  Don't have an account? <Link to="/signup">Sign Up</Link>
+</p>
         </form>
       </Paper>
     </Box>
