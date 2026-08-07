@@ -4,8 +4,10 @@ import Card from "../components/Card";
 import DataTable from "../components/Table";
 import { Box, Grid } from "@mui/material";
 import summaryData from "../utils/data/summaryData";
-import attendanceData from "../utils/data/attendanceData";
 import menuItems from "../utils/data/menuItems";
+import attendanceData, {
+  attendanceColumns,
+} from "../utils/data/attendanceData";
 function Dashboard() {
   return (
     <>
@@ -25,7 +27,7 @@ function Dashboard() {
     alignItems: "center",
   }}
   searchSx={{
-    backgroundColor: "white",
+    backgroundColor: "background.paper",
     borderRadius: 1,
     width: "300px",
   }}
@@ -48,33 +50,38 @@ function Dashboard() {
   }}
   listItemButtonSx={(isActive) => ({
     "&:hover": {
-      backgroundColor: "#f0f0f0",
+      backgroundColor: "action.hover",
     },
+  
     "&.Mui-selected": {
-      backgroundColor: "#e3f2fd",
-      borderRight: "3px solid #1976d2",
+      backgroundColor: "primary.light",
+      borderRight: "3px solid",
+      borderRightColor: "primary.main",
+  
       "&:hover": {
-        backgroundColor: "#e3f2fd",
+        backgroundColor: "primary.light",
       },
     },
   })}
   listItemIconSx={(isActive) => ({
-    color: isActive ? "#1976d2" : "inherit",
+    color: isActive ? "primary.main" : "inherit",
   })}
   listItemTextSx={(isActive) => ({
-    color: isActive ? "#1976d2" : "inherit",
+    color: isActive ? "primary.main" : "inherit",
     "& .MuiTypography-root": {
       fontWeight: isActive ? 600 : 400,
     },
   })}
 />
-      <Box
-        sx={{
-          marginLeft: "240px",
-          marginTop: "64px",
-          padding: 3,
-        }}
-      >
+<Box
+  sx={{
+    marginLeft: "240px",
+    marginTop: "64px",
+    padding: 3,
+    backgroundColor: "background.default",
+    minHeight: "calc(100vh - 64px)",
+  }}
+>
         <h1>Employee Dashboard</h1>
 
         <Grid container spacing={3} sx={{ mt: 1 }}>
@@ -110,6 +117,7 @@ function Dashboard() {
         <DataTable
   title="Attendance"
   data={attendanceData}
+  columns={attendanceColumns}
   paperSx={{
     mt: 4,
     borderRadius: 3,
@@ -117,10 +125,11 @@ function Dashboard() {
   }}
   headerBoxSx={{
     p: 2,
-    borderBottom: "1px solid #eee",
+    borderBottom: "1px solid",
+    borderBottomColor: "divider",
   }}
   headerRowSx={{
-    backgroundColor: "#fafafa",
+    backgroundColor: "background.default",
   }}
   avatarBoxSx={{
     display: "flex",

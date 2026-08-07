@@ -42,7 +42,7 @@ function Sidebar({
 
               <ListItemText
   primary={item.text}
-  sx={listItemTextSx(isActive)}
+  sx={listItemTextSx(isActive)} 
 />
             </ListItemButton>
           );

@@ -40,7 +40,7 @@ import {
               <IconButton color="inherit">
               <NotificationsIcon />
             </IconButton>
-            <Avatar>A</Avatar>
+            <Avatar>{userName.charAt(0)}</Avatar>
             <Typography>{userName}</Typography>       
                </Box>
         </Toolbar>

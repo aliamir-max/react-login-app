@@ -17,8 +17,10 @@ function Card({
 }) {
   return (
     <MuiCard
-    elevation={2}
-    sx={cardSx}
+    sx={{
+      backgroundColor: "background.paper",
+      ...cardSx,
+    }}
   >
       <CardContent sx={contentSx}>
       <Box
@@ -31,8 +33,8 @@ function Card({
           {icon}
         </Box>
         <Box>
-          <Typography variant="h5" fontWeight="bold">
-            {value}
+        <Typography variant="h5">
+                      {value}
           </Typography>
           <Typography variant="body2" color="text.secondary">
             {title}

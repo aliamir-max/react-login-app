@@ -1,7 +1,15 @@
 const statusColor = (status) => {
-    return status === "Late"
-      ? { bg: "#fdecea", color: "#d32f2f" }
-      : { bg: "#e8f5e9", color: "#2e7d32" };
+  if (status === "Late") {
+    return {
+      bg: "error.light",
+      color: "error.main",
+    };
+  }
+
+  return {
+    bg: "success.light",
+    color: "success.main",
   };
-  
-  export default statusColor;
+};
+
+export default statusColor;
