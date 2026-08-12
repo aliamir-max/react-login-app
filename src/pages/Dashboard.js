@@ -1,4 +1,5 @@
 import Header from "../layout/Header";
+import { useSelector } from "react-redux";
 import Sidebar from "../layout/Sidebar";
 import Card from "../components/Card";
 import DataTable from "../components/Table";
@@ -9,11 +10,15 @@ import attendanceData, {
   attendanceColumns,
 } from "../utils/data/attendanceData";
 function Dashboard() {
+  const { user, token } = useSelector((state) => state.user);
+
+  console.log("Redux user:", user);
+  console.log("Redux token:", token);
   return (
     <>
  <Header
   companyName="FAZ Tec"
-  userName="Ali"
+  userName={user?.email || "Ali"}
   searchPlaceholder="Search employees..."
   appBarSx={{
     zIndex: (theme) => theme.zIndex.drawer + 1,
