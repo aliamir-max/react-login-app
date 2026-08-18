@@ -40,7 +40,9 @@ import {
               <IconButton color="inherit">
               <NotificationsIcon />
             </IconButton>
-            <Avatar>{userName.charAt(0)}</Avatar>
+            <Avatar>
+  {userName?.trim()?.charAt(0)?.toUpperCase() || "U"}
+</Avatar>
             <Typography>{userName}</Typography>       
                </Box>
         </Toolbar>

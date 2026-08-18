@@ -1,4 +1,9 @@
 import { Link } from "react-router-dom";
+
+import { createUserWithEmailAndPassword } from "firebase/auth";
+import { doc, setDoc } from "firebase/firestore";
+import { auth, db } from "../firebase/firebaseConfig";
+
 import { useForm } from "react-hook-form";
 import FormInput from "../components/FormInput";
 import "../styles/Signup.css";
@@ -59,40 +64,25 @@ function Signup() {
 
   const onSubmit = async (data) => {
     try {
-      const response = await fetch(
-        "https://reqres.in/api/register",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-api-key": "reqres_0460b682cecb4d76bbb482e645e590bf",
-          },
-          body: JSON.stringify({
-            email: data.email,
-            password: data.password,
-          }),
-        }
-      );
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.error || "Registration failed"
+      const userCredential =
+        await createUserWithEmailAndPassword(
+          auth,
+          data.email,
+          data.password
         );
-      }
 
-      console.log(
-        "Registration successful:",
-        result
-      );
+      const user = userCredential.user;
+
+      await setDoc(doc(db, "users", user.uid), {
+        fullName: data.fullName,
+        email: data.email,
+      });
+
+      console.log("Registration successful:", user);
 
       alert("Registration successful!");
     } catch (error) {
-      console.error(
-        "Registration error:",
-        error
-      );
+      console.error("Registration error:", error);
 
       alert(error.message);
     }

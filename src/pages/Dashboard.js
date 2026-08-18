@@ -18,8 +18,8 @@ function Dashboard() {
     <>
  <Header
   companyName="FAZ Tec"
-  userName={user?.email || "Ali"}
-  searchPlaceholder="Search employees..."
+  userName={user?.fullName || user?.email || "Ali"}
+    searchPlaceholder="Search employees..."
   appBarSx={{
     zIndex: (theme) => theme.zIndex.drawer + 1,
   }}

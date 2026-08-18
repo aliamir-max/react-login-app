@@ -1,6 +1,11 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { setUser } from "../store/userSlice";
+
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { doc, getDoc } from "firebase/firestore";
+import { auth, db } from "../firebase/firebaseConfig";
+
 import { useForm } from "react-hook-form";
 import FormInput from "../components/FormInput";
 import "../styles/Login.css";
@@ -42,42 +47,43 @@ function Login() {
 
   const onSubmit = async (data) => {
     try {
-      const response = await fetch(
-        "https://reqres.in/api/login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-api-key": "reqres_0460b682cecb4d76bbb482e645e590bf",
-          },
-          body: JSON.stringify({
-            email: data.email,
-            password: data.password,
-          }),
-        }
+      const userCredential =
+        await signInWithEmailAndPassword(
+          auth,
+          data.email,
+          data.password
+        );
+
+      const user = userCredential.user;
+
+      console.log("Login successful:", user);
+
+      const userDoc = await getDoc(
+        doc(db, "users", user.uid)
       );
 
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.error || "Login failed"
-        );
+      if (!userDoc.exists()) {
+        throw new Error("User information not found.");
       }
-      console.log("Login successful:", result);
 
-dispatch(
-  setUser({
-    user: {
-      email: data.email,
-    },
-    token: result.token,
-  })
-);
+      const userData = userDoc.data();
 
-alert("Login successful!");
+      console.log("Firestore user:", userData);
 
-navigate("/dashboard");
+      dispatch(
+        setUser({
+          user: {
+            uid: user.uid,
+            email: user.email,
+            fullName: userData.fullName,
+          },
+          token: await user.getIdToken(),
+        })
+      );
+
+      alert("Login successful!");
+
+      navigate("/dashboard");
     } catch (error) {
       console.error("Login error:", error);
 
