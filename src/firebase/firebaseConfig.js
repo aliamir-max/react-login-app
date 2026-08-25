@@ -3,12 +3,12 @@ import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDGzHly2uj9YJakZvQ72Ck_XFEWn-rNWV8",
-  authDomain: "task-manager-app-6c2d3.firebaseapp.com",
-  projectId: "task-manager-app-6c2d3",
-  storageBucket: "task-manager-app-6c2d3.firebasestorage.app",
-  messagingSenderId: "158416085050",
-  appId: "1:158416085050:web:ca669631da974d26091503",
+  apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
+  authDomain: process.env.REACT_APP_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.REACT_APP_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.REACT_APP_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.REACT_APP_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.REACT_APP_FIREBASE_APP_ID,
 };
 
 const app = initializeApp(firebaseConfig);
